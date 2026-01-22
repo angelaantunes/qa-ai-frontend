@@ -50,8 +50,8 @@ const Login = () => {
         description: `Welcome back, ${response.email}!`,
       });
       
-      // Navegar para workspaces
-      navigate("/workspaces");
+      // Navegar para raiz (#/) que mostra Workspaces
+      navigate("/");
     } catch (error) {
       toast({
         title: "Login Failed",

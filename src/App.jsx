@@ -116,8 +116,15 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       
-      {/* Redirect root to workspaces for public access */}
-      <Route path="/" element={<Navigate to="/workspaces" replace />} />
+      {/* Root renders Workspaces publicly to keep URL at #/ */}
+      <Route
+        path="/"
+        element={
+          <Layout>
+            <Workspaces />
+          </Layout>
+        }
+      />
       
       {/* Protected routes - Dashboard mantido mas não acessível via navegação */}
       <Route
