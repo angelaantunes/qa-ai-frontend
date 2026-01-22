@@ -116,8 +116,8 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       
-      {/* Redirect root to login */}
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      {/* Redirect root to workspaces for public access */}
+      <Route path="/" element={<Navigate to="/workspaces" replace />} />
       
       {/* Protected routes - Dashboard mantido mas não acessível via navegação */}
       <Route
@@ -138,31 +138,25 @@ function App() {
       <Route
         path="/workspaces"
         element={
-          <ProtectedRoute>
-            <Layout>
-              <Workspaces />
-            </Layout>
-          </ProtectedRoute>
+          <Layout>
+            <Workspaces />
+          </Layout>
         }
       />
       <Route
         path="/workspace/:workspaceId"
         element={
-          <ProtectedRoute>
-            <Layout>
-              <BoardList />
-            </Layout>
-          </ProtectedRoute>
+          <Layout>
+            <BoardList />
+          </Layout>
         }
       />
       <Route
         path="/workspace/:workspaceId/board/:boardId"
         element={
-          <ProtectedRoute>
-            <Layout>
-              <IssuesList />
-            </Layout>
-          </ProtectedRoute>
+          <Layout>
+            <IssuesList />
+          </Layout>
         }
       />
       <Route

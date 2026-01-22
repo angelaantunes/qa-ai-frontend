@@ -23,10 +23,8 @@ export const authService = {
       // Guardar user info no storage
       storage.setItem("user", JSON.stringify(data));
 
-      // Disparar evento de autenticação
-      setTimeout(() => {
-        window.dispatchEvent(new CustomEvent("auth-changed", { detail: { user: data } }));
-      }, 0);
+      // Disparar evento de autenticação imediatamente para evitar corridas
+      window.dispatchEvent(new CustomEvent("auth-changed", { detail: { user: data } }));
 
       return data;
     } catch (error) {
@@ -61,10 +59,8 @@ export const authService = {
   logout: () => {
     storage.removeItem("token");
     storage.removeItem("user");
-    // Disparar evento de logout
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("auth-changed", { detail: { user: null } }));
-    }, 0);
+    // Disparar evento de logout imediatamente
+    window.dispatchEvent(new CustomEvent("auth-changed", { detail: { user: null } }));
   },
 
   // Get token
